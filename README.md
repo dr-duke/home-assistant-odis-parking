@@ -49,7 +49,7 @@ python -m unittest discover -s tests -v
 python -m compileall -q custom_components
 ```
 
-Tests cover the SRP/device-fingerprint reference vectors, all three login stages, cookie reuse, session renewal, wrong credentials and invalid server proof, expired form-key retry, optional metadata fallback, pagination, rate limiting, TLS verification, malformed data and aggregation. The fixture data and credentials are synthetic. CI also contains an import smoke test with real Home Assistant dependencies; it has not yet been executed remotely.
+Tests cover the SRP/device-fingerprint reference vectors, all three login stages, cookie reuse, session renewal, wrong credentials and invalid server proof, expired form-key retry, optional metadata fallback, pagination, rate limiting, TLS verification, malformed data and aggregation. The fixture data and credentials are synthetic. CI also runs an import smoke test against Home Assistant Core 2025.12.0.
 
 ## Status
 
