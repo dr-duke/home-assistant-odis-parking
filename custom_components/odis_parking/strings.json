@@ -1,0 +1,50 @@
+{
+  "title": "ODIS Parking",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to ODIS Parking",
+        "description": "Enter the HTTPS origin of your portal and its login credentials. The connection is read-only.",
+        "data": {
+          "url": "Portal origin (HTTPS)",
+          "username": "Username",
+          "password": "Password",
+          "scan_interval": "Polling interval (seconds)"
+        },
+        "data_description": {
+          "url": "The address of your portal, without a path, query or fragment.",
+          "scan_interval": "20–3600 seconds. Default: 60."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Reconnect to ODIS Parking",
+        "description": "Enter the password again to restore access.",
+        "data": {"password": "Password"}
+      }
+    },
+    "error": {
+      "invalid_url": "Enter a valid HTTPS origin without a path or embedded credentials.",
+      "invalid_auth": "The portal rejected the credentials.",
+      "cannot_connect": "Could not connect or read the parking data. Check network access and portal permissions."
+    },
+    "abort": {
+      "already_configured": "This portal and account are already configured.",
+      "reauth_successful": "Reauthentication was successful."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Polling settings",
+        "data": {"scan_interval": "Polling interval (seconds)"},
+        "data_description": {"scan_interval": "20–3600 seconds."}
+      }
+    }
+  },
+  "entity": {"sensor": {
+    "free": {"name": "Free spaces"},
+    "occupied": {"name": "Occupied spaces"},
+    "total": {"name": "Total spaces"},
+    "utilization": {"name": "Utilization"}
+  }}
+}
